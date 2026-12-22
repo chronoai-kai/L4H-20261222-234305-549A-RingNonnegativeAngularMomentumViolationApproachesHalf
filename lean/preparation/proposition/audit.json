@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For tolerance greater than one half a single zero mode suffices. Tolerance zero is excluded and no finite maximizer is required.",
+      "clause": "source-claim",
+      "conclusion": "The strict lower estimate one half minus epsilon gives arbitrarily close approach because equation 46 already supplies the upper estimate.",
+      "definitions": "The violation uses the positive moment at half pi, since the ceiling of each positive integer at this duration returns that integer.",
+      "dependencies": "Equations 35 through 43 and Appendix A give convergence along even block parameters. The diagonal phase rotation after equation 27 preserves support at every angle.",
+      "hypotheses": "Unit mass is imposed on the finite interval. Vanishing on all negative indices is equivalent here to zero extension of a finite nonnegative vector.",
+      "nonvacuity": "The normalized even and odd blocks in equation 37 use only indices from zero through twice the block parameter plus one.",
+      "quantifiers": "For each real angle and positive tolerance a cutoff and coefficient function may be chosen afresh. No uniform finite cutoff is asserted.",
+      "scope_and_credit": "The assigned written proof is the preceding trial vector calculation. The numerical plot provides context only and both languages state the approximation claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06349d27a42468e8202fcc4b518b9b1e7a9552902232a99153e1a137ccaefa9e",
+  "repository": "lean4human/L4H-20261222-234305-549A-RingNonnegativeAngularMomentumViolationApproachesHalf",
+  "reviewer_operation": "site-review-iuEFQAJaCSciqFYDw8sBvDymxu4uJxxMxxH2eyppSA8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For each real angle and positive tolerance a cutoff and coefficient function may be chosen afresh. No uniform finite cutoff is asserted. The violation uses the positive moment at half pi, since the ceiling of each positive integer at this duration returns that integer. Unit mass is imposed on the finite interval. Vanishing on all negative indices is equivalent here to zero extension of a finite nonnegative vector. The strict lower estimate one half minus epsilon gives arbitrarily close approach because equation 46 already supplies the upper estimate.",
+  "source_digest": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc",
+  "target_id": "proposition"
+}
