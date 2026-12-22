@@ -9,5 +9,35 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-234305-549A-RingNonnegativeAngularMomentumViolationApproachesHalf",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "35c35abe85a956143d7a3d16838fd05e63cc37c6f92edbb9e821cfb36c7f111c",
+      "source": {
+        "revision": "093e2e94520dfde0e54a6419d19e4355c137fc88",
+        "path": "README.md",
+        "sha256": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc",
+        "authors": [
+          "Shiloh Kiu",
+          "Tomasz Paterek",
+          "Arseni Goussev"
+        ],
+        "locator": "Page 9, Section V, third paragraph, third sentence, states with nonnegative angular momentum approach one half",
+        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev prove in Section IV B, using the matrix elements of Appendix A, that the largest eigenvalue of the principal submatrix on nonnegative indices tends to one half, through an explicit trial vector whose Rayleigh quotient they evaluate with a telescoping sum and the Fourier series of Eq. (43)."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every angle $\\varphi$ and every $\\varepsilon>0$ there are $N\\ge0$ and $c_{-N},\\dots,c_N\\in\\mathbb C$ with $\\sum_{m=-N}^{N}|c_m|^2=1$ and $c_m=0$ for every $m<0$ such that $\\Delta_+(\\varphi,\\pi/2)=T_{QM}(\\varphi,\\pi/2)-\\sum_{m=1}^{N}m|c_m|^2>\\tfrac12-\\varepsilon$.",
+          "title": "Violation close to one half of the classical bound on a ring by states with nonnegative angular momentum",
+          "value": "The statement is the lower half of the edition's main result: the quantum transfer exceeds the classical bound by almost one half even when every angular momentum is nonnegative. Formalizing it checks the trial-state construction of Section IV B, including the telescoping estimate and the evaluation of the alternating series."
+        },
+        "zh": {
+          "statement": "对每个角 $\\varphi$ 与每个 $\\varepsilon>0$，存在 $N\\ge0$ 以及满足 $\\sum_{m=-N}^{N}|c_m|^2=1$、且对每个 $m<0$ 有 $c_m=0$ 的 $c_{-N},\\dots,c_N\\in\\mathbb C$，使得 $\\Delta_+(\\varphi,\\pi/2)=T_{QM}(\\varphi,\\pi/2)-\\sum_{m=1}^{N}m|c_m|^2>\\tfrac12-\\varepsilon$。",
+          "title": "角动量非负的态对环上经典上界的违背可接近二分之一",
+          "value": "该命题是该版本主要结果的下界部分：即使所有角动量都非负，量子转移也能超过经典上界将近二分之一。形式化它可以检验第 IV B 节的试探态构造，包括裂项估计与交错级数的求值。"
+        }
+      }
+    }
+  }
 }
