@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "states supported entirely on $m\\ge0$ can yield a violation arbitrarily close to $1/2$",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (φ ε : ℝ), 0 < ε → ∃ (N : ℕ) (c : ℤ → ℂ), ringNormalized N c ∧\n    (∀ m : ℤ, m < 0 → c m = 0) ∧ 1 / 2 - ε < ringViolation N c φ (Real.pi / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-093e2e94520dfde0e54a6419d19e4355c137fc88",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement for every real angle and every positive epsilon, asking for a truncation and a coefficient function that is normalized on the indices from minus N to N and vanishes at negative indices, with violation above one half minus epsilon at alpha equal to pi over 2.",
+      "credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev prove in Section IV B, using the matrix elements of Appendix A, that the largest eigenvalue of the principal submatrix on nonnegative indices tends to one half, through an explicit trial vector whose Rayleigh quotient they evaluate with a telescoping sum and the Fourier series of Eq. (43).",
+      "motivation": "The statement is the lower half of the edition's main result: the quantum transfer exceeds the classical bound by almost one half even when every angular momentum is nonnegative. Formalizing it checks the trial-state construction of Section IV B, including the telescoping estimate and the evaluation of the alternating series.",
+      "statement": "For every angle $\\varphi$ and every $\\varepsilon>0$ there are $N\\ge0$ and $c_{-N},\\dots,c_N\\in\\mathbb C$ with $\\sum_{m=-N}^{N}|c_m|^2=1$ and $c_m=0$ for every $m<0$ such that $\\Delta_+(\\varphi,\\pi/2)=T_{QM}(\\varphi,\\pi/2)-\\sum_{m=1}^{N}m|c_m|^2>\\tfrac12-\\varepsilon$.",
+      "title": "Violation close to one half of the classical bound on a ring by states with nonnegative angular momentum"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个实数角与每个正数 epsilon，要求存在截断 N 以及在负 N 到 N 的指标上归一化、在负指标处为零的系数函数，使 alpha 等于二分之 pi 时的违背量大于二分之一减 epsilon。",
+      "credit": "Shiloh Kiu、Tomasz Paterek 与 Arseni Goussev 在第 IV B 节利用附录 A 的矩阵元证明，非负指标上的主子矩阵的最大特征值趋于二分之一；他们用一个显式试探向量，借助裂项求和与式 (43) 的傅里叶级数计算其瑞利商。",
+      "motivation": "该命题是该版本主要结果的下界部分：即使所有角动量都非负，量子转移也能超过经典上界将近二分之一。形式化它可以检验第 IV B 节的试探态构造，包括裂项估计与交错级数的求值。",
+      "statement": "对每个角 $\\varphi$ 与每个 $\\varepsilon>0$，存在 $N\\ge0$ 以及满足 $\\sum_{m=-N}^{N}|c_m|^2=1$、且对每个 $m<0$ 有 $c_m=0$ 的 $c_{-N},\\dots,c_N\\in\\mathbb C$，使得 $\\Delta_+(\\varphi,\\pi/2)=T_{QM}(\\varphi,\\pi/2)-\\sum_{m=1}^{N}m|c_m|^2>\\tfrac12-\\varepsilon$。",
+      "title": "角动量非负的态对环上经典上界的违背可接近二分之一"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-234305-549A-RingNonnegativeAngularMomentumViolationApproachesHalf",
+  "review_scope": {
+    "boundary_cases": "Epsilon above one half is met by the state with c zero equal to one, whose violation is zero, so the content lies in small epsilon. The coefficients may vanish at some nonnegative indices.",
+    "correspondence": {
+      "conclusion": "Some N and some coefficient function, normalized on the indices from minus N to N and zero at every negative index, give a violation at alpha equal to pi over 2 greater than one half minus epsilon.",
+      "correspondence": "ringViolation at alpha equal to pi over 2 is Delta plus of Eq. (21), with the transfer of Eq. (17) and the bound of Eq. (19), for a state supported on the indices from minus N to N. Requiring c m to vanish at every negative m is support on nonnegative angular momenta, and a strict inequality for every positive epsilon is the phrase arbitrarily close to one half.",
+      "definitions": "ringTransfer N c phi alpha is alpha over pi times the double sum over m and n from minus N to N of m plus n times Real.sinc of alpha times m squared minus n squared times the real part of the conjugate of c m times c n times the exponential of minus i times m minus n times phi. ringUpperBound N c alpha sums over m from 1 to N the ceiling of two m alpha over pi times the squared modulus of c m, ringViolation is their difference and ringNormalized N c says that the squared moduli of c m for m from minus N to N sum to one.",
+      "hypotheses": "phi is a real number and epsilon is a positive real number.",
+      "reviewer": "site-review-iuEFQAJaCSciqFYDw8sBvDymxu4uJxxMxxH2eyppSA8",
+      "scope": "Every angle and every positive epsilon, at alpha equal to pi over 2, with states supported on nonnegative angular momenta.",
+      "source_statement": "Page 9, Section V, third paragraph, third sentence, states with nonnegative angular momentum approach one half: states supported entirely on $m\\ge0$ can yield a violation arbitrarily close to $1/2$"
+    },
+    "dependencies": "Mathlib with file-scope definitions of the quantum probability transfer through an angle as a finite double sum with Real.sinc, the classical upper bound with the ceiling of two m alpha over pi, the violation as their difference, the normalization of the amplitudes and, for the difference identity, the initial wave function as a finite Fourier sum.",
+    "domains": "The angle is any real number, epsilon is a positive real number, N is a natural number and the coefficients are complex numbers indexed by the integers, normalized over the indices from minus N to N and zero at negative indices.",
+    "nonvacuity": "The conclusion asks for a state, so it is not vacuous. For c zero and c one equal to the square root of one half the violation at angle zero is one over pi, about 0.318, the first entry of the second row of Table I, and the later entries of that row approach one half.",
+    "preparer": "site-publication-093e2e94520dfde0e54a6419d19e4355c137fc88",
+    "reviewer": "site-review-iuEFQAJaCSciqFYDw8sBvDymxu4uJxxMxxH2eyppSA8",
+    "source_sha256": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc",
+    "target_digest": "35c35abe85a956143d7a3d16838fd05e63cc37c6f92edbb9e821cfb36c7f111c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shiloh Kiu",
+      "Tomasz Paterek",
+      "Arseni Goussev"
+    ],
+    "locator": "Page 9, Section V, third paragraph, third sentence, states with nonnegative angular momentum approach one half",
+    "path": "README.md",
+    "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev prove in Section IV B, using the matrix elements of Appendix A, that the largest eigenvalue of the principal submatrix on nonnegative indices tends to one half, through an explicit trial vector whose Rayleigh quotient they evaluate with a telescoping sum and the Fourier series of Eq. (43).",
+    "revision": "093e2e94520dfde0e54a6419d19e4355c137fc88",
+    "sha256": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc"
+  },
+  "source_digest": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc",
+  "sources": {
+    "README.md": {
+      "sha256": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Quantum probability transfer `T_QM(φ, α)` through the angle `φ` during the symmetric time\nwindow of rescaled length `α = ħT/(4MR²)` (arXiv 2612.00327v1, Eq. (17)), for a particle on a\nring whose state has the angular-momentum amplitudes `c m` for `m ∈ [-N, N]`. The quadratic form\nis real, so each term contributes its real part. `Real.sinc x = sin x / x` with `Real.sinc 0 = 1`. -/\nnoncomputable def ringTransfer (N : ℕ) (c : ℤ → ℂ) (φ α : ℝ) : ℝ :=\n  α / Real.pi * ∑ m ∈ Finset.Icc (-(N : ℤ)) N, ∑ n ∈ Finset.Icc (-(N : ℤ)) N,\n    ((m + n : ℤ) : ℝ) * Real.sinc (α * ((m ^ 2 - n ^ 2 : ℤ) : ℝ)) *\n      (starRingEnd ℂ (c m) * c n *\n        Complex.exp (((-(((m - n : ℤ) : ℝ) * φ) : ℝ) : ℂ) * Complex.I)).re\n\n/-- The classical upper bound `B₊ = ∑_{m ≥ 1} ⌈2mα/π⌉ |c_m|²` on the counterclockwise probability\ntransfer (arXiv 2612.00327v1, Eqs. (11) and (19)). -/\nnoncomputable def ringUpperBound (N : ℕ) (c : ℤ → ℂ) (α : ℝ) : ℝ :=\n  ∑ m ∈ Finset.Icc (1 : ℤ) N, (⌈2 * (m : ℝ) * α / Real.pi⌉ : ℝ) * Complex.normSq (c m)\n\n/-- The violation `Δ₊ = T_QM - B₊` of the classical upper bound (arXiv 2612.00327v1, Eq. (21)). -/\nnoncomputable def ringViolation (N : ℕ) (c : ℤ → ℂ) (φ α : ℝ) : ℝ :=\n  ringTransfer N c φ α - ringUpperBound N c α\n\n/-- The amplitudes `c m`, `m ∈ [-N, N]`, describe a normalized state. -/\ndef ringNormalized (N : ℕ) (c : ℤ → ℂ) : Prop :=\n  ∑ m ∈ Finset.Icc (-(N : ℤ)) N, Complex.normSq (c m) = 1\n\n/-- At `α = π/2`, states supported on nonnegative angular momenta violate the classical upper\nbound by amounts arbitrarily close to `1/2`, through every point of the ring. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (φ ε : ℝ), 0 < ε → ∃ (N : ℕ) (c : ℤ → ℂ), ringNormalized N c ∧\n    (∀ m : ℤ, m < 0 → c m = 0) ∧ 1 / 2 - ε < ringViolation N c φ (Real.pi / 2)\n",
+    "state": "preparing",
+    "target_digest": "35c35abe85a956143d7a3d16838fd05e63cc37c6f92edbb9e821cfb36c7f111c"
+  },
+  "target_id": "proposition"
+}

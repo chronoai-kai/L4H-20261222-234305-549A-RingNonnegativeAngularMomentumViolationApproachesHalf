@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "35c35abe85a956143d7a3d16838fd05e63cc37c6f92edbb9e821cfb36c7f111c",
-      "source": {
-        "revision": "093e2e94520dfde0e54a6419d19e4355c137fc88",
-        "path": "README.md",
-        "sha256": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc",
-        "authors": [
-          "Shiloh Kiu",
-          "Tomasz Paterek",
-          "Arseni Goussev"
-        ],
-        "locator": "Page 9, Section V, third paragraph, third sentence, states with nonnegative angular momentum approach one half",
-        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev prove in Section IV B, using the matrix elements of Appendix A, that the largest eigenvalue of the principal submatrix on nonnegative indices tends to one half, through an explicit trial vector whose Rayleigh quotient they evaluate with a telescoping sum and the Fourier series of Eq. (43)."
-      },
       "reading": {
         "en": {
           "statement": "For every angle $\\varphi$ and every $\\varepsilon>0$ there are $N\\ge0$ and $c_{-N},\\dots,c_N\\in\\mathbb C$ with $\\sum_{m=-N}^{N}|c_m|^2=1$ and $c_m=0$ for every $m<0$ such that $\\Delta_+(\\varphi,\\pi/2)=T_{QM}(\\varphi,\\pi/2)-\\sum_{m=1}^{N}m|c_m|^2>\\tfrac12-\\varepsilon$.",
@@ -37,7 +23,45 @@
           "title": "角动量非负的态对环上经典上界的违背可接近二分之一",
           "value": "该命题是该版本主要结果的下界部分：即使所有角动量都非负，量子转移也能超过经典上界将近二分之一。形式化它可以检验第 IV B 节的试探态构造，包括裂项估计与交错级数的求值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Epsilon above one half is met by the state with c zero equal to one, whose violation is zero, so the content lies in small epsilon. The coefficients may vanish at some nonnegative indices.",
+        "correspondence": {
+          "conclusion": "Some N and some coefficient function, normalized on the indices from minus N to N and zero at every negative index, give a violation at alpha equal to pi over 2 greater than one half minus epsilon.",
+          "correspondence": "ringViolation at alpha equal to pi over 2 is Delta plus of Eq. (21), with the transfer of Eq. (17) and the bound of Eq. (19), for a state supported on the indices from minus N to N. Requiring c m to vanish at every negative m is support on nonnegative angular momenta, and a strict inequality for every positive epsilon is the phrase arbitrarily close to one half.",
+          "definitions": "ringTransfer N c phi alpha is alpha over pi times the double sum over m and n from minus N to N of m plus n times Real.sinc of alpha times m squared minus n squared times the real part of the conjugate of c m times c n times the exponential of minus i times m minus n times phi. ringUpperBound N c alpha sums over m from 1 to N the ceiling of two m alpha over pi times the squared modulus of c m, ringViolation is their difference and ringNormalized N c says that the squared moduli of c m for m from minus N to N sum to one.",
+          "hypotheses": "phi is a real number and epsilon is a positive real number.",
+          "reviewer": "site-review-iuEFQAJaCSciqFYDw8sBvDymxu4uJxxMxxH2eyppSA8",
+          "scope": "Every angle and every positive epsilon, at alpha equal to pi over 2, with states supported on nonnegative angular momenta.",
+          "source_statement": "Page 9, Section V, third paragraph, third sentence, states with nonnegative angular momentum approach one half: states supported entirely on $m\\ge0$ can yield a violation arbitrarily close to $1/2$"
+        },
+        "dependencies": "Mathlib with file-scope definitions of the quantum probability transfer through an angle as a finite double sum with Real.sinc, the classical upper bound with the ceiling of two m alpha over pi, the violation as their difference, the normalization of the amplitudes and, for the difference identity, the initial wave function as a finite Fourier sum.",
+        "domains": "The angle is any real number, epsilon is a positive real number, N is a natural number and the coefficients are complex numbers indexed by the integers, normalized over the indices from minus N to N and zero at negative indices.",
+        "evidence": {
+          "audit_sha256": "af5c7fde87c3ea9b15114728b2e247e5dac2dca51cf1ff452204e65413ed787f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06349d27a42468e8202fcc4b518b9b1e7a9552902232a99153e1a137ccaefa9e"
+        },
+        "nonvacuity": "The conclusion asks for a state, so it is not vacuous. For c zero and c one equal to the square root of one half the violation at angle zero is one over pi, about 0.318, the first entry of the second row of Table I, and the later entries of that row approach one half.",
+        "preparer": "site-publication-093e2e94520dfde0e54a6419d19e4355c137fc88",
+        "reviewer": "site-review-iuEFQAJaCSciqFYDw8sBvDymxu4uJxxMxxH2eyppSA8",
+        "source_sha256": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc",
+        "target_digest": "35c35abe85a956143d7a3d16838fd05e63cc37c6f92edbb9e821cfb36c7f111c"
+      },
+      "source": {
+        "authors": [
+          "Shiloh Kiu",
+          "Tomasz Paterek",
+          "Arseni Goussev"
+        ],
+        "locator": "Page 9, Section V, third paragraph, third sentence, states with nonnegative angular momentum approach one half",
+        "path": "README.md",
+        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev prove in Section IV B, using the matrix elements of Appendix A, that the largest eigenvalue of the principal submatrix on nonnegative indices tends to one half, through an explicit trial vector whose Rayleigh quotient they evaluate with a telescoping sum and the Fourier series of Eq. (43).",
+        "revision": "093e2e94520dfde0e54a6419d19e4355c137fc88",
+        "sha256": "0cda5220ff084808a9e9003c70867fcb66b0262d5654d8af3c9604152aa4ccbc"
+      },
+      "state": "ready",
+      "target_digest": "35c35abe85a956143d7a3d16838fd05e63cc37c6f92edbb9e821cfb36c7f111c"
     }
   }
 }
